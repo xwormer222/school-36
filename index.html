@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Режим 36 Школа - Roblox Игра</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 2px solid #00d4ff;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00d4ff, #0099cc, #0066ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #88ccff;
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-text {
+            font-size: 1.4rem;
+            color: #cccccc;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        /* Game Modes */
+        .modes-section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .mode-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .mode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+        }
+
+        .mode-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .mode-title {
+            font-size: 1.8rem;
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+
+        .mode-description {
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+            color: #88ccff;
+        }
+
+        .features-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .features-list li:before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+        }
+
+        /* Facts Section */
+        .facts-section {
+            padding: 3rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .fact-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+
+        .fact-text {
+            color: #cccccc;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .play-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #00d4ff, #0066ff);
+            color: white;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+            margin-bottom: 2rem;
+        }
+
+        .play-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.6);
+        }
+
+        .game-link {
+            color: #88ccff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #88ccff;
+            transition: all 0.3s ease;
+        }
+
+        .game-link:hover {
+            color: #00d4ff;
+            border-color: #00d4ff;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #888;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+        }
+
+        /* Animations */
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(0, 212, 255, 0.8); }
+        }
+
+        .glowing-text {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .modes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="title glowing-text">Режим 36 Школа</h1>
+            <p class="subtitle">Уникальная Roblox игра с двумя захватывающими режимами</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <p class="hero-text">
+                Погрузитесь в атмосферу загадочной школы, где каждый уголок хранит свои тайны. 
+                Исследуйте коридоры, находите секретные комнаты и наслаждайтесь уникальными игровыми режимами, 
+                созданными специально для любителей приключений и скрытности.
+            </p>
+        </div>
+    </section>
+
+    <!-- Game Modes Section -->
+    <section class="modes-section">
+        <div class="container">
+            <h2 class="section-title">Игровые Режимы</h2>
+            <div class="modes-grid">
+                <!-- Песочница -->
+                <div class="mode-card">
+                    <div class="mode-icon">🏫</div>
+                    <h3 class="mode-title">Режим Песочницы</h3>
+                    <p class="mode-description">
+                        Исследуйте школу в одиночку или с друзьями в приватном сервере. 
+                        Откройте все секреты и тайны учебного заведения без ограничений.
+                    </p>
+                    <ul class="features-list">
+                        <li>Приватный сервер для вас и друзей</li>
+                        <li>Свободное исследование школы</li>
+                        <li>Секретные комнаты и локации</li>
+                        <li>Отсутствие ограничений по времени</li>
+                        <li>Интерактивные объекты и загадки</li>
+                    </ul>
+                </div>
+
+                <!-- Прятки -->
+                <div class="mode-card">
+                    <div class="mode-icon">👥</div>
+                    <h3 class="mode-title">Режим Пряток</h3>
+                    <p class="mode-description">
+                        Классические прятки в многопользовательском режиме. 
+                        Прячьтесь от водящего или станьте им сами!
+                    </p>
+                    <ul class="features-list">
+                        <li>Мультиплеер с другими игроками</li>
+                        <li>Динамичная система смены ролей</li>
+                        <li>Умные укрытия и тактики</li>
+                        <li>Система подсчета очков</li>
+                        <li>Захватывающие раунды</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facts Section -->
+    <section class="facts-section">
+        <div class="container">
+            <h2 class="section-title">Интересные Факты</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-number">2</div>
+                    <div class="fact-text">Уникальных игровых режима</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">∞</div>
+                    <div class="fact-text">Возможностей для исследования</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">👻</div>
+                    <div class="fact-text">Секреты и загадки школы</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">🎮</div>
+                    <div class="fact-text">Увлекательный геймплей</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <a href="https://www.roblox.com/share?code=7e78b4a21d74ae43ac6048cd62cd45a3&type=ExperienceDetails&stamp=1761942707082" 
+               class="play-button" 
+               target="_blank">
+                🎮 Играть Сейчас
+            </a>
+            <br>
+            <a href="https://www.roblox.com/share?code=7e78b4a21d74ae43ac6048cd62cd45a3&type=ExperienceDetails&stamp=1761942707082" 
+               class="game-link" 
+               target="_blank">
+                https://www.roblox.com/share?code=7e78b4a21d74ae43ac6048cd62cd45a3
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Режим 36 Школа - Roblox Experience. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Добавляем небольшую интерактивность
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация карточек при прокрутке
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Применяем анимацию к карточкам
+            document.querySelectorAll('.mode-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
